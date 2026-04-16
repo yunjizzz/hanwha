@@ -1,0 +1,16 @@
+{
+  "name": "hanwha-multi-researcher-bi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "papaparse": "^5.4.1",
+    "express": "^4.21.0",
+    "dotenv": "^16.4.5",
+    "cors": "^2.8.5"
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한화 AI 인력사무소</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Neon Sign Header -->
+  <header class="neon-header">
+    <h1 class="neon-sign">
+      <span class="neon-flicker">&#x1F3E2;</span>
+      한화 AI 인력사무소
+    </h1>
+    <p class="neon-sub">"일은 AI에게, 책임은 대빵에게"</p>
+  </header>
+
+  <main class="main">
+
+    <!-- Input Section -->
+    <section class="input-section">
+      <div class="boss-says">
+        <div class="boss-avatar">&#x1F60E;</div>
+        <div class="boss-bubble" id="bossBubble">뭐 알고 싶은 거 있으면 말해봐. 직원들 시킬게.</div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="questionInput" class="q-input" placeholder="여기에 질문 던져..." autocomplete="off">
+        <button id="submitBtn" class="submit-btn">
+          <span class="btn-text">일 시키기</span>
+          <span class="btn-loader" style="display:none"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+        </button>
+      </div>
+      <div class="sample-row">
+        <button class="sample" data-question="30대 남성 고객이 가장 많이 가입한 상품 카테고리는?">30대남성 인기상품</button>
+        <button class="sample" data-question="최근 12개월 손해율이 가장 악화된 보험사는?">손해율 폭탄</button>
+        <button class="sample" data-question="적극형 고객의 평균 월 투자 가용금액은?">적극형 투자금</button>
+        <button class="sample" data-question="자녀 둘 이상 가구가 관심 있는 보장은?">자녀가구 보장</button>
+        <button class="sample" data-question="내일 주가가 오를까?">주가 예측 ㅋ</button>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section id="progressSection" class="progress-section hidden">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-msg" id="progressMsg">대기중...</div>
+    </section>
+
+    <!-- Employee Grid -->
+    <section class="employee-section">
+      <div class="employee-grid" id="employeeGrid"></div>
+    </section>
+
+    <!-- Boss Final Result -->
+    <section id="bossResult" class="boss-result hidden">
+      <div class="boss-result-header">
+        <div class="boss-avatar">&#x1F60E;</div>
+        <h2 class="boss-result-title">대빵의 최종 브리핑</h2>
+        <span id="confidenceBadge" class="conf-badge"></span>
+      </div>
+      <div class="boss-result-body" id="answerBody"></div>
+      <div class="chart-container" id="chartContainer" style="display:none">
+        <canvas id="biChart"></canvas>
+      </div>
+      <div class="citations-section" id="citationsSection" style="display:none">
+        <h3 class="cit-title">&#x1F4CE; 근거자료 (직원들이 찾아온 것)</h3>
+        <div id="citationsList" class="cit-list"></div>
+      </div>
+    </section>
+
+    <!-- Refused -->
+    <section id="refusedResult" class="refused hidden">
+      <div class="boss-avatar boss-avatar-lg">&#x1F612;</div>
+      <div class="refused-text" id="refusedReason">그건 좀... 다른 거 물어봐.</div>
+    </section>
+
+    <!-- Retry -->
+    <div id="retryArea" class="retry hidden">
+      <button id="retryBtn" class="retry-btn">&#x1F504; 다른 일 시키기</button>
+    </div>
+
+  </main>
+
+  <!-- Error Toast -->
+  <div id="errorToast" class="toast hidden"><span id="errorMessage"></span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/answer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
